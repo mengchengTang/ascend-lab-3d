@@ -10,6 +10,12 @@
 
 [查看 950 互联刀片的四口分组](pic.md)
 
+## 在 Atlas 650E 上追踪跨机对端
+
+打开 [Atlas 650E 双机](https://mengchengtang.github.io/ascend-lab-3d/?v=44#650e-16)，点「双机直连」，选择 N01 卡 08 和 N02 卡 01。橙线从 N01 上层 A2 连接到 N02 下层 A1。四个抽屉各有一条逻辑对端数字条，64 组跨机配对与每台服务器的 32 个 UB 接口分开显示。示意线的数量和路径不能用来推断物理接线。
+
+点击 N01 或 N02 单独查看面板，返回概览时保留 A、B 两组线束的开关状态。在「拆解设备」中单独查看 NPU 或 CPU 抽屉，切换俯视和正视可查看对应的部件标注。板件相对位置参考[华为 Atlas 650E 三维展示](https://info.support.huawei.com/computing/tools/server-3d/enterprise/detail?domainId=2&zipUrl=portal/display/atlas650e/atlas650e.gltf)中的 UB8 示例，选件以实际配置为准。混合硬盘的 RAID 卡要求见[昇腾产品规格](https://www.hiascend.com/cn/hardware/ai-server/650e)。
+
 ## 三种容易混淆的读数
 
 | 界面 | 读法 |
@@ -59,6 +65,6 @@
 
 ## 回归验证
 
-在仓库根目录执行 `node --test test/release.test.mjs`，可核对 9 个已分享地址、单文件依赖和资料链接范围。打开网页无需运行测试或安装 Node.js。
+在仓库根目录执行 `node --test test/release.test.mjs test/atlas-650e.test.mjs`，可核对 9 个已分享地址、单文件依赖、资料链接范围，以及 650E 的跨机端点、线束、抽屉选卡和部件标注。打开网页无需运行测试或安装 Node.js。
 
 本次发布前，开发版通过 471 项自动测试。浏览器逐一回放上述 9 个旧入口和同柜光路变体。渲染检查使用 Edge 桌面视口和模拟移动视口，记录拖动期间实际绘制的帧，结果随设备、分辨率和系统负载变化。
